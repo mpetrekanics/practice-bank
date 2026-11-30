@@ -1,0 +1,25 @@
+meta {
+  name: Transfer money
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "sourceAccountId": 1,
+    "targetAccountId": 2,
+    "amount": 250.50
+  }
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

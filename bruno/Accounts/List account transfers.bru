@@ -1,0 +1,17 @@
+meta {
+  name: List account transfers
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/1/transfers
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

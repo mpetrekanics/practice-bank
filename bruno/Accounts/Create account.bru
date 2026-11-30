@@ -1,0 +1,29 @@
+meta {
+  name: Create account
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/accounts
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "ownerName": "Erik Toth",
+    "currency": "EUR",
+    "initialBalance": 300.00
+  }
+}
+
+script:post-response {
+  bru.setVar("newAccountId", res.getBody().id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.getStatus()).to.equal(201);
+  });
+}

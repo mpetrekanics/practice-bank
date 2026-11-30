@@ -1,0 +1,22 @@
+meta {
+  name: List account transfers - not found
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/999999/transfers
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+
+  test("error body has the standard shape", function() {
+    expect(res.getBody()).to.have.keys("timestamp", "status", "error", "message");
+    expect(res.getBody().status).to.equal(404);
+  });
+}

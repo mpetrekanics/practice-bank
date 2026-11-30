@@ -1,0 +1,34 @@
+meta {
+  name: Transfer - insufficient balance
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "sourceAccountId": 2,
+    "targetAccountId": 1,
+    "amount": 1000000.00
+  }
+}
+
+tests {
+  test("status is 422", function() {
+    expect(res.getStatus()).to.equal(422);
+  });
+
+  test("error body has the standard shape", function() {
+    expect(res.getBody()).to.have.keys("timestamp", "status", "error", "message");
+    expect(res.getBody().status).to.equal(422);
+  });
+
+  test("message explains the problem", function() {
+    expect(res.getBody().message).to.equal("Insufficient balance on account 2");
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Get account - invalid id
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/abc
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+  });
+
+  test("error body has the standard shape", function() {
+    expect(res.getBody()).to.have.keys("timestamp", "status", "error", "message");
+    expect(res.getBody().status).to.equal(400);
+  });
+}
